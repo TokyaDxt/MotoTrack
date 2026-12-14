@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MotoTrack — Ride smarter (Python)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="min-h-screen bg-[#f7f8f5] text-[#223c35]">
+    <div id="app-root">
+      <!-- Desktop Sidebar -->
+      <aside
+        id="desktop-sidebar"
+        aria-label="Navigasi utama"
+        class="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col border-r border-[#e8ebe7] bg-[#fbfcfa] px-5 py-7 lg:flex"
+      ></aside>
+
+      <!-- Mobile Drawer Backdrop & Sidebar -->
+      <button
+        id="mobile-backdrop"
+        type="button"
+        aria-label="Tutup menu"
+        class="fixed inset-0 z-[35] hidden bg-[#10251f]/35 lg:hidden"
+      ></button>
+      <aside
+        id="mobile-sidebar"
+        aria-label="Menu navigasi mobile"
+        class="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col border-r border-[#e8ebe7] bg-[#fbfcfa] px-5 py-7 shadow-2xl lg:hidden"
+      ></aside>
+
+      <!-- Top Header -->
+      <header
+        class="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-[#e6e9e5] bg-[#f7f8f5]/90 px-5 backdrop-blur-lg lg:ml-[248px] lg:px-8"
+      >
+        <div class="flex items-center gap-3">
+          <button id="mobile-logo-btn" type="button" class="lg:hidden"></button>
+          <div class="hidden lg:block">
+            <p id="header-eyebrow" class="text-xs font-semibold text-[#8c9692]"></p>
+            <p id="header-title" class="mt-0.5 text-sm font-extrabold text-[#29443d]"></p>
+          </div>
+        </div>
+
+        <div class="relative flex items-center gap-2">
+          <!-- Multi-Vehicle Switcher -->
+          <div class="hidden sm:block">
+            <label class="sr-only" for="vehicle-switcher">Pilih kendaraan aktif</label>
+            <select
+              id="vehicle-switcher"
+              class="rounded-xl border border-[#dfe4e0] bg-white px-3 py-2 text-xs font-bold text-[#183a33] outline-none hover:border-[#b7c8c1] focus:border-[#27785f]"
+            ></select>
+          </div>
+
+          <button
+            id="notif-btn"
+            type="button"
+            aria-label="Notifikasi"
+            aria-expanded="false"
+            class="relative grid size-10 place-items-center rounded-xl border border-[#e1e5e1] bg-white text-[#53645e] hover:bg-[#f0f4f1]"
+          >
+            <i data-lucide="bell" class="size-[18px]"></i>
+            <span
+              id="notif-dot"
+              class="absolute right-2 top-2 hidden size-2 rounded-full border-2 border-white bg-[#d9683a]"
+            ></span>
+          </button>
+
+          <div
+            id="notif-popover"
+            class="absolute right-0 top-12 z-30 hidden w-72 rounded-2xl border border-[#e4e8e4] bg-white p-4 shadow-xl"
+          ></div>
+
+          <button
+            id="header-ride-btn"
+            type="button"
+            class="hidden items-center gap-2 rounded-xl bg-[#174d41] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#103e34] sm:flex"
+          ></button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Buka menu"
+            class="grid size-10 place-items-center rounded-xl border border-[#e1e5e1] bg-white text-[#53645e] lg:hidden"
+          >
+            <i data-lucide="menu" class="size-5"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="px-5 py-7 lg:ml-[248px] lg:px-8 lg:py-8">
+        <div class="mx-auto max-w-[1320px]">
+          <div id="active-trip-banner" class="hidden"></div>
+          <div id="main-content"></div>
+        </div>
+      </main>
+
+      <!-- Mobile FAB -->
+      <button
+        id="mobile-fab"
+        type="button"
+        aria-label="Mulai perjalanan"
+        class="fixed bottom-5 right-5 z-30 grid size-14 place-items-center rounded-full bg-[#174d41] text-white shadow-[0_12px_30px_rgba(20,72,59,0.28)] sm:hidden"
+      ></button>
+
+      <!-- Modal Root -->
+      <div id="modal-root"></div>
+
+      <!-- Toast -->
+      <div
+        id="toast-banner"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-6 left-1/2 z-[60] hidden -translate-x-1/2 items-center gap-2.5 rounded-xl bg-[#183d34] px-4 py-3 text-xs font-bold text-white shadow-xl"
+      ></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

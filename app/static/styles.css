@@ -1,0 +1,38 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f7f8f5;
+}
+
+body {
+  min-width: 320px;
+  font-family: "Manrope", sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+:where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+  outline: 2px solid #27785f;
+  outline-offset: 2px;
+}
+
+.map-grid {
+  background-image:
+    linear-gradient(rgba(116, 133, 124, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 133, 124, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.leaflet-container {
+  font-family: "Manrope", sans-serif;
+  z-index: 1;
+}
+
+::selection {
+  background: #c8dfd6;
+  color: #143e33;
+}
